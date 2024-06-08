@@ -1,1 +1,3 @@
-console.log("Hello, GraphQL 🚀");
+const startServer = require("./server");
+
+startServer();
