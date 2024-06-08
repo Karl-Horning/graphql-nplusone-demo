@@ -3,6 +3,7 @@ const { ApolloServer } = require("@apollo/server");
 const { startStandaloneServer } = require("@apollo/server/standalone");
 const typeDefs = require("../schema");
 const resolvers = require("../resolver");
+const { AuthorsDataSource, BooksDataSource } = require("../data");
 const { bgBlack, yellow } = require("chalk");
 
 // Load environment variables from .env file
@@ -23,6 +24,15 @@ const startServer = async () => {
     });
 
     const { url } = await startStandaloneServer(server, {
+        context: async () => {
+            const { cache } = server;
+            return {
+                dataSources: {
+                    authorsDb: new AuthorsDataSource({ cache }),
+                    booksDb: new BooksDataSource({ cache }),
+                },
+            };
+        },
         listen: { port },
     });
     console.log(bgBlack(`\n🚀 Server ready at ${url}\n`));

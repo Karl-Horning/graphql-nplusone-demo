@@ -1,10 +1,7 @@
-const authorsTable = require("../data/authors");
-const booksTable = require("../data/books");
-
 const resolvers = {
     Query: {
-        authors: () => authorsTable,
-        books: () => booksTable,
+        authors: (_, __, { dataSources }) => dataSources.authorsDb.getAuthors(),
+        books: (_, __, { dataSources }) => dataSources.booksDb.getBooks(),
         hello: () => "world",
     },
 };
