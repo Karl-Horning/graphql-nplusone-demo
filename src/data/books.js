@@ -10,6 +10,11 @@ class BooksDataSource {
     async getBooks() {
         return booksTable;
     }
+
+    async getBookById(id) {
+        const book = booksTable.filter((book) => book.bookId === id);
+        return book[0];
+    }
 }
 
 module.exports = BooksDataSource;

@@ -10,6 +10,11 @@ class AuthorsDataSource {
     async getAuthors() {
         return authorsTable;
     }
+
+    async getAuthorById(id) {
+        const author = authorsTable.filter((author) => author.authorId === id);
+        return author[0];
+    }
 }
 
 module.exports = AuthorsDataSource;

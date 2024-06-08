@@ -50,9 +50,19 @@ const typeDefs = `#graphql
         authors: [Author]
 
         """
+        Returns an author based on their ID
+        """
+        author(id: Int!): Author
+
+        """
         Returns all books
         """
         books: [Book]
+
+        """
+        Returns a book based on its ID
+        """
+        book(id: Int!): Book
 
         """
         Returns world
