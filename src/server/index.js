@@ -1,8 +1,15 @@
+const dotenv = require("dotenv");
 const { ApolloServer } = require("@apollo/server");
 const { startStandaloneServer } = require("@apollo/server/standalone");
 const typeDefs = require("../schema");
 const resolvers = require("../resolver");
-const { bgBlack, red, yellow } = require("chalk");
+const { bgBlack, yellow } = require("chalk");
+
+// Load environment variables from .env file
+dotenv.config();
+
+// Get the port number from the environment variables, or use 4000 as the default
+const port = parseInt(process.env.PORT, 10) || 4000;
 
 let server;
 
@@ -15,7 +22,9 @@ const startServer = async () => {
         resolvers,
     });
 
-    const { url } = await startStandaloneServer(server);
+    const { url } = await startStandaloneServer(server, {
+        listen: { port },
+    });
     console.log(bgBlack(`\n🚀 Server ready at ${url}\n`));
 };
 
