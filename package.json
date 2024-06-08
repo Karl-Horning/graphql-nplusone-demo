@@ -1,0 +1,16 @@
+{
+  "name": "graphql-n-plus-one-problem-example",
+  "version": "1.0.0",
+  "description": "An example of GraphQL's n + 1 problem",
+  "main": "./index.js",
+  "scripts": {
+    "start": "node ./src/index",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "GraphQL",
+    "Apollo Server"
+  ],
+  "author": "Karl Horning",
+  "license": "MIT"
+}
