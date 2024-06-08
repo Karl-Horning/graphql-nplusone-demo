@@ -15,6 +15,10 @@ class BooksDataSource {
         const book = booksTable.filter((book) => book.bookId === id);
         return book[0];
     }
+
+    async getBooksByAuthorId(id) {
+        return booksTable.filter((book) => book.authorId === id);
+    }
 }
 
 module.exports = BooksDataSource;
