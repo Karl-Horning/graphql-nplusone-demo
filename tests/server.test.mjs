@@ -43,7 +43,7 @@ test("fetches all authors", async () => {
     const errors = res.body.singleResult.errors;
 
     // Optional: Output data for debugging purposes (remove/comment out in production)
-    console.log(data);
+    // console.log(data);
 
     // Assert there are no errors in the GraphQL response
     expect(errors).toBeUndefined();
