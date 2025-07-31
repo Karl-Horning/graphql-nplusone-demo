@@ -1,13 +1,15 @@
-const dotenv = require("dotenv");
-const { ApolloServer } = require("@apollo/server");
-const { startStandaloneServer } = require("@apollo/server/standalone");
-const typeDefs = require("../api/schema");
-const resolvers = require("../api/resolver");
-const { AuthorsDataSource, BooksDataSource } = require("../data");
-const { bgBlack, yellow } = require("chalk");
+import { config } from "dotenv";
+import { ApolloServer } from "@apollo/server";
+import { startStandaloneServer } from "@apollo/server/standalone";
+import typeDefs from "../api/schema/index.js";
+import resolvers from "../api/resolver/index.js";
+import { AuthorsDataSource, BooksDataSource } from "../data/index.js";
+import chalk from "chalk";
+
+const { bgBlack, yellow } = chalk;
 
 // Load environment variables from .env file
-dotenv.config();
+config();
 
 // Get the port number from the environment variables, or use 4000 as the default
 const port = parseInt(process.env.PORT, 10) || 4000;
@@ -57,4 +59,4 @@ const shutdownServer = () => {
 // Handle forced shutdown (Ctrl+C)
 process.on("SIGINT", shutdownServer);
 
-module.exports = startServer;
+export default startServer;

@@ -1,4 +1,4 @@
-const authorsTable = require("./authorsTable");
+import authorsTable from "./authorsTable.js";
 
 /**
  * Fetches the data from the authors table
@@ -17,4 +17,4 @@ class AuthorsDataSource {
     }
 }
 
-module.exports = AuthorsDataSource;
+export default AuthorsDataSource;

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "An example of GraphQL's n + 1 problem",
   "main": "./index.js",
+  "type": "module",
   "scripts": {
     "start": "node ./src/index",
     "dev": "nodemon ./src/index",

@@ -84,4 +84,4 @@ const authorsTable = [
     },
 ];
 
-module.exports = authorsTable;
+export default authorsTable;
