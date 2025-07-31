@@ -5,7 +5,7 @@
 ## TODO
 
 - [x] Restructure the folders to create a clearer hierarchy
-- [ ] Update to use ES modules instead of CommonJS
+- [x] Update to use ES modules instead of CommonJS
 - [ ] Separate context
 - [ ] Move data into SQLite database
 - [ ] Add logs to show N+1 problem
