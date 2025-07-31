@@ -27,3 +27,5 @@
   *Branch: `test/add-coverage`*
 - [x] **Run `npm audit` and address vulnerabilities** (if any)
   *Branch: `chore/npm-audit`*
+- [x] **Run `npx npm-check-updates -u` and update packages**, then `npm i` to install the updates
+  *Branch: `chore/npm-audit`*
