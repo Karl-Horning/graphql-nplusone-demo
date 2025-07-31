@@ -3,9 +3,9 @@ import typeDefs from "../src/api/schema/index.js";
 import resolvers from "../src/api/resolver/index.js";
 
 test("fetches all authors", async () => {
-    const mockDataSources = {
-        authorsDb: {
-            getAuthors: () =>
+    const mockServices = {
+        authorService: {
+            getAllAuthors: () =>
                 Promise.resolve([
                     {
                         authorId: 1,
@@ -16,7 +16,7 @@ test("fetches all authors", async () => {
                     },
                 ]),
         },
-        booksDb: {},
+        bookService: {}, // not needed for this test
     };
 
     const server = new ApolloServer({ typeDefs, resolvers });
@@ -27,7 +27,7 @@ test("fetches all authors", async () => {
             query: `query { authors { authorId name } }`,
         },
         {
-            contextValue: { dataSources: mockDataSources },
+            contextValue: { services: mockServices },
         }
     );
 
@@ -47,8 +47,8 @@ test("fetches all authors", async () => {
 });
 
 test("fetches single author by ID", async () => {
-    const mockDataSources = {
-        authorsDb: {
+    const mockServices = {
+        authorService: {
             getAuthorById: (id) =>
                 Promise.resolve(
                     id === 1
@@ -62,7 +62,7 @@ test("fetches single author by ID", async () => {
                         : null
                 ),
         },
-        booksDb: {},
+        bookService: {},
     };
 
     const server = new ApolloServer({ typeDefs, resolvers });
@@ -70,11 +70,19 @@ test("fetches single author by ID", async () => {
 
     const res = await server.executeOperation(
         {
-            query: `query ($id: Int!) { author(id: $id) { authorId name birthDate deathDate bio } }`,
-            variables: { id: 1 },
+            query: `query ($authorId: Int!) {
+                author(authorId: $authorId) {
+                    authorId
+                    name
+                    birthDate
+                    deathDate
+                    bio
+                }
+            }`,
+            variables: { authorId: 1 },
         },
         {
-            contextValue: { dataSources: mockDataSources },
+            contextValue: { services: mockServices },
         }
     );
 

@@ -3,19 +3,19 @@ import typeDefs from "../src/api/schema/index.js";
 import resolvers from "../src/api/resolver/index.js";
 
 test("fetches all books", async () => {
-    const mockDataSources = {
-        booksDb: {
-            getBooks: () =>
+    const mockServices = {
+        bookService: {
+            getAllBooks: () =>
                 Promise.resolve([
                     {
                         bookId: 1,
                         title: "Pride and Prejudice",
                         authorId: 1,
-                        year: [1813],
+                        year: 1813,
                     },
                 ]),
         },
-        authorsDb: {},
+        authorService: {}, // not needed for this test
     };
 
     const server = new ApolloServer({ typeDefs, resolvers });
@@ -26,7 +26,7 @@ test("fetches all books", async () => {
             query: `query { books { bookId title } }`,
         },
         {
-            contextValue: { dataSources: mockDataSources },
+            contextValue: { services: mockServices },
         }
     );
 
@@ -46,8 +46,8 @@ test("fetches all books", async () => {
 });
 
 test("fetches single book by id", async () => {
-    const mockDataSources = {
-        booksDb: {
+    const mockServices = {
+        bookService: {
             getBookById: (id) =>
                 Promise.resolve(
                     id === 1
@@ -55,12 +55,12 @@ test("fetches single book by id", async () => {
                               bookId: 1,
                               title: "Pride and Prejudice",
                               authorId: 1,
-                              year: [1813],
+                              year: 1813,
                           }
                         : null
                 ),
         },
-        authorsDb: {},
+        authorService: {}, // not needed for this test
     };
 
     const server = new ApolloServer({ typeDefs, resolvers });
@@ -68,11 +68,18 @@ test("fetches single book by id", async () => {
 
     const res = await server.executeOperation(
         {
-            query: `query ($id: Int!) { book(id: $id) { bookId title authorId year } }`,
-            variables: { id: 1 },
+            query: `query ($bookId: Int!) {
+                book(bookId: $bookId) {
+                    bookId
+                    title
+                    authorId
+                    year
+                }
+            }`,
+            variables: { bookId: 1 },
         },
         {
-            contextValue: { dataSources: mockDataSources },
+            contextValue: { services: mockServices },
         }
     );
 
@@ -87,6 +94,6 @@ test("fetches single book by id", async () => {
         bookId: 1,
         title: "Pride and Prejudice",
         authorId: 1,
-        year: [1813],
+        year: 1813,
     });
 });
