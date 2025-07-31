@@ -8,7 +8,7 @@
   *Branch: `refactor/restructure-folders`*
 - [x] **Migrate to ES Modules** (`import/export`) instead of CommonJS
   *Branch: `refactor/use-esm-imports`*
-- [ ] **Extract GraphQL context** to a separate module for clarity and reuse
+- [x] **Extract GraphQL context** to a separate module for clarity and reuse
   *Branch: `refactor/extract-context`*
 - [x] **Move mock data to SQLite** to support more realistic querying
   *Branch: `feat/use-sqlite`*

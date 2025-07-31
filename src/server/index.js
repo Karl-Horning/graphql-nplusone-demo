@@ -3,7 +3,7 @@ import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import typeDefs from "../api/schema/index.js";
 import resolvers from "../api/resolver/index.js";
-import * as services from "../services/index.js";
+import { createContext } from "../api/context/index.js";
 import chalk from "chalk";
 
 const { bgBlack, yellow } = chalk;
@@ -23,14 +23,11 @@ const startServer = async () => {
     server = new ApolloServer({
         typeDefs,
         resolvers,
-        context: () => ({ services }),
+        context: createContext,
     });
 
     const { url } = await startStandaloneServer(server, {
-        context: async () => {
-            const { cache } = server;
-            return { services };
-        },
+        context: createContext,
         listen: { port },
     });
     console.log(bgBlack(`\n🚀 Server ready at ${url}\n`));
