@@ -1,4 +1,4 @@
-const AuthorsDataSource = require("./authors");
-const BooksDataSource = require("./books");
+import AuthorsDataSource from "./authors.js";
+import BooksDataSource from "./books.js";
 
-module.exports = { AuthorsDataSource, BooksDataSource };
+export { AuthorsDataSource, BooksDataSource };

@@ -377,4 +377,4 @@ const booksTable = [
     },
 ];
 
-module.exports = booksTable;
+export default booksTable;

@@ -1,4 +1,4 @@
-const booksTable = require("./booksTable");
+import booksTable from "./booksTable.js";
 
 /**
  * Fetches the data from the books table
@@ -21,4 +21,4 @@ class BooksDataSource {
     }
 }
 
-module.exports = BooksDataSource;
+export default BooksDataSource;
