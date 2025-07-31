@@ -1,8 +1,8 @@
 const dotenv = require("dotenv");
 const { ApolloServer } = require("@apollo/server");
 const { startStandaloneServer } = require("@apollo/server/standalone");
-const typeDefs = require("../schema");
-const resolvers = require("../resolver");
+const typeDefs = require("../api/schema");
+const resolvers = require("../api/resolver");
 const { AuthorsDataSource, BooksDataSource } = require("../data");
 const { bgBlack, yellow } = require("chalk");
 
