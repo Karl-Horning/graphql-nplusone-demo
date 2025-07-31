@@ -4,13 +4,26 @@
 
 ## TODO
 
-- [x] Restructure the folders to create a clearer hierarchy
-- [x] Update to use ES modules instead of CommonJS
-- [ ] Separate context
-- [ ] Move data into SQLite database
-- [ ] Add logs to show N+1 problem
-- [ ] Add DataLoader
-- [ ] Show after logs
-- [ ] Add example queries (query that causes N+1 and optimised version after DataLoader)
-- [ ] Add tests
-- [ ] `npm audit`
+- [x] **Restructure folder layout** to improve project hierarchy
+  *Branch: `refactor/restructure-folders`*
+- [x] **Migrate to ES Modules** (`import/export`) instead of CommonJS
+  *Branch: `refactor/use-esm-imports`*
+- [ ] **Extract GraphQL context** to a separate module for clarity and reuse
+  *Branch: `refactor/extract-context`*
+- [ ] **Move mock data to SQLite** to support more realistic querying
+  *Branch: `feat/use-sqlite`*
+- [ ] **Add logging to demonstrate N+1 problem** before optimisation
+  *Branch: `feat/nplusone-logging`*
+- [ ] **Implement DataLoader** to resolve the N+1 problem
+  *Branch: `feat/add-dataloader`*
+- [ ] **Add logging after optimisation** to show the improved query behaviour
+  *Branch: `feat/post-dataloader-logs`*
+- [ ] **Provide example GraphQL queries**, including:
+
+  - One that triggers the N+1 problem
+  - One that shows the optimised query using DataLoader
+    *Branch: `docs/example-queries`*
+- [ ] **Add tests** to ensure correct behaviour and prevent regressions
+  *Branch: `test/add-coverage`*
+- [ ] **Run `npm audit` and address vulnerabilities** (if any)
+  *Branch: `chore/npm-audit`*
