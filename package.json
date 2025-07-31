@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node ./src/index",
     "dev": "nodemon ./src/index",
-    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "seed": "node scripts/seed.js"
   },
   "keywords": [
     "GraphQL",
@@ -28,6 +29,8 @@
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
-    "graphql": "^16.11.0"
+    "graphql": "^16.11.0",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7"
   }
 }

@@ -10,7 +10,7 @@
   *Branch: `refactor/use-esm-imports`*
 - [ ] **Extract GraphQL context** to a separate module for clarity and reuse
   *Branch: `refactor/extract-context`*
-- [ ] **Move mock data to SQLite** to support more realistic querying
+- [x] **Move mock data to SQLite** to support more realistic querying
   *Branch: `feat/use-sqlite`*
 - [ ] **Add logging to demonstrate N+1 problem** before optimisation
   *Branch: `feat/nplusone-logging`*

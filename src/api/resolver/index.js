@@ -3,100 +3,82 @@ const resolvers = {
         /**
          * Get all authors.
          *
-         * @param {Object} _ - Unused parent parameter.
-         * @param {Object} __ - Unused parameter.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Array} List of authors.
+         * @param {object} _ - Unused parent parameter.
+         * @param {object} __ - Unused argument.
+         * @param {object} context - Context object containing services.
+         * @param {object} context.services - The services object.
+         * @returns {Promise<Array<object>>} List of authors.
          */
-        authors: (_, __, { dataSources }) => dataSources.authorsDb.getAuthors(),
+        authors: (_, __, { services: { authorService } }) =>
+            authorService.getAllAuthors(),
 
         /**
          * Get an author by ID.
          *
-         * @param {Object} _ - Unused parent parameter.
-         * @param {Object} params - Parameters object.
-         * @param {string} params.id - The ID of the author.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Object} The author with the specified ID.
+         * @param {object} _ - Unused parent parameter.
+         * @param {object} args - Arguments object.
+         * @param {number} args.authorId - The ID of the author.
+         * @param {object} context - Context object containing services.
+         * @param {object} context.services - The services object.
+         * @returns {Promise<object|null>} The author with the specified ID, or null.
          */
-        author: (_, { id }, { dataSources }) =>
-            dataSources.authorsDb.getAuthorById(id),
+        author: (_, { authorId }, { services: { authorService } }) =>
+            authorService.getAuthorById(authorId),
 
         /**
          * Get all books.
          *
-         * @param {Object} _ - Unused parent parameter.
-         * @param {Object} __ - Unused parameter.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Array} List of books.
+         * @param {object} _ - Unused parent parameter.
+         * @param {object} __ - Unused argument.
+         * @param {object} context - Context object containing services.
+         * @param {object} context.services - The services object.
+         * @returns {Promise<Array<object>>} List of books.
          */
-        books: (_, __, { dataSources }) => dataSources.booksDb.getBooks(),
+        books: (_, __, { services: { bookService } }) =>
+            bookService.getAllBooks(),
 
         /**
          * Get a book by ID.
          *
-         * @param {Object} _ - Unused parent parameter.
-         * @param {Object} params - Parameters object.
-         * @param {string} params.id - The ID of the book.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Object} The book with the specified ID.
+         * @param {object} _ - Unused parent parameter.
+         * @param {object} args - Arguments object.
+         * @param {number} args.bookId - The ID of the book.
+         * @param {object} context - Context object containing services.
+         * @param {object} context.services - The services object.
+         * @returns {Promise<object|null>} The book with the specified ID, or null.
          */
-        book: (_, { id }, { dataSources }) =>
-            dataSources.booksDb.getBookById(id),
-
-        /**
-         * Get books by author ID.
-         *
-         * @param {Object} _ - Unused parent parameter.
-         * @param {Object} params - Parameters object.
-         * @param {string} params.authorId - The ID of the author.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Array} List of books by the specified author.
-         */
-        booksByAuthor: (_, { authorId }, { dataSources }) =>
-            dataSources.booksDb.getBooksByAuthorId(authorId),
-
-        /**
-         * A simple hello world resolver.
-         *
-         * @returns {string} A hello world message.
-         */
-        hello: () => "world",
+        book: (_, { bookId }, { services: { bookService } }) =>
+            bookService.getBookById(bookId),
     },
 
     Author: {
         /**
          * Get books for a specific author.
          *
-         * @param {Object} author - The author object.
-         * @param {string} author.authorId - The ID of the author.
-         * @param {Object} _ - Unused parameter.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Array} List of books by the specified author.
+         * @param {object} author - The author object.
+         * @param {number} author.authorId - The ID of the author.
+         * @param {object} _ - Unused argument.
+         * @param {object} context - Context object containing services.
+         * @param {object} context.services - The services object.
+         * @returns {Promise<Array<object>>} List of books by the specified author.
          */
-        books: ({ authorId }, _, { dataSources }) =>
-            dataSources.booksDb.getBooksByAuthorId(authorId),
+        books: ({ authorId }, _, { services: { bookService } }) =>
+            bookService.getBooksByAuthorId(authorId),
     },
 
     Book: {
         /**
          * Get the author of a specific book.
          *
-         * @param {Object} book - The book object.
-         * @param {string} book.authorId - The ID of the author.
-         * @param {Object} _ - Unused parameter.
-         * @param {Object} context - The context object containing data sources.
-         * @param {Object} context.dataSources - The data sources object.
-         * @returns {Object} The author of the specified book.
+         * @param {object} book - The book object.
+         * @param {number} book.authorId - The ID of the author.
+         * @param {object} _ - Unused argument.
+         * @param {object} context - Context object containing services.
+         * @param {object} context.services - The services object.
+         * @returns {Promise<object|null>} The author of the specified book, or null.
          */
-        author: ({ authorId }, _, { dataSources }) =>
-            dataSources.authorsDb.getAuthorById(authorId),
+        author: ({ authorId }, _, { services: { authorService } }) =>
+            authorService.getAuthorById(authorId),
     },
 };
 

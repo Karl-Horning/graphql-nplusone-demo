@@ -1,9 +1,15 @@
 import { ApolloServer } from "@apollo/server";
 import typeDefs from "../../src/api/schema/index.js";
 import resolvers from "../../src/api/resolver/index.js";
-import { BooksDataSource } from "../../src/data/index.js";
+import * as services from "../../src/services/index.js";
+import { sequelize } from "../../src/db/index.js";
 
-test("integration: fetches all books from real data source", async () => {
+beforeAll(async () => {
+    // Make sure the DB connection is established and models are synced
+    await sequelize.sync();
+});
+
+test("integration: fetches all books from real database", async () => {
     const server = new ApolloServer({
         typeDefs,
         resolvers,
@@ -22,10 +28,7 @@ test("integration: fetches all books from real data source", async () => {
         },
         {
             contextValue: {
-                dataSources: {
-                    booksDb: new BooksDataSource(),
-                    authorsDb: {}, // not needed here
-                },
+                services,
             },
         }
     );

@@ -3,7 +3,7 @@ import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import typeDefs from "../api/schema/index.js";
 import resolvers from "../api/resolver/index.js";
-import { AuthorsDataSource, BooksDataSource } from "../data/index.js";
+import * as services from "../services/index.js";
 import chalk from "chalk";
 
 const { bgBlack, yellow } = chalk;
@@ -23,17 +23,13 @@ const startServer = async () => {
     server = new ApolloServer({
         typeDefs,
         resolvers,
+        context: () => ({ services }),
     });
 
     const { url } = await startStandaloneServer(server, {
         context: async () => {
             const { cache } = server;
-            return {
-                dataSources: {
-                    authorsDb: new AuthorsDataSource({ cache }),
-                    booksDb: new BooksDataSource({ cache }),
-                },
-            };
+            return { services };
         },
         listen: { port },
     });

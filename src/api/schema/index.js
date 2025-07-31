@@ -13,22 +13,22 @@ const typeDefs = `#graphql
         """
         The birth date of the author
         """
-        birthDate: String!
+        birthDate: String
 
         """
         The death date of the author
         """
-        deathDate: String!
+        deathDate: String
 
         """
         The biography of the author
         """
-        bio: String!
+        bio: String
 
         """
         The books written by the author
         """
-        books: [Book]
+        books: [Book!]!
     }
 
     type Book {
@@ -50,7 +50,7 @@ const typeDefs = `#graphql
         """
         The year or years the book was published
         """
-        year: [Int!]!
+        year: Int!
 
         """
         The profile of the author that wrote the book
@@ -59,35 +59,17 @@ const typeDefs = `#graphql
     }
 
     type Query {
-        """
-        Returns all authors
-        """
-        authors: [Author]
+        """Fetches all authors in the database"""
+        authors: [Author!]!
 
-        """
-        Returns an author based on their ID
-        """
-        author(id: Int!): Author
+        """Retrieves an author by their ID"""
+        author(authorId: Int!): Author
 
-        """
-        Returns all books
-        """
-        books: [Book]
+        """Fetches all books in the database"""
+        books: [Book!]!
 
-        """
-        Returns a book based on its ID
-        """
-        book(id: Int!): Book
-
-        """
-        Returns all books written by an author based on the author's ID
-        """
-        booksByAuthor(authorId: Int!): [Book]
-
-        """
-        Returns world
-        """
-        hello: String
+        """Retrieves a book by its ID"""
+        book(bookId: Int!): Book
     }
 `;
 

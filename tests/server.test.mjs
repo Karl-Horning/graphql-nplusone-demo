@@ -3,11 +3,9 @@ import typeDefs from "../src/api/schema/index.js";
 import resolvers from "../src/api/resolver/index.js";
 
 test("fetches all authors", async () => {
-    // Mock data sources to simulate database calls without hitting real DB
-    const mockDataSources = {
-        authorsDb: {
-            // Mock getAuthors method to return a fixed list of authors
-            getAuthors: () =>
+    const mockServices = {
+        authorService: {
+            getAllAuthors: () =>
                 Promise.resolve([
                     {
                         authorId: 1,
@@ -18,23 +16,29 @@ test("fetches all authors", async () => {
                     },
                 ]),
         },
-        booksDb: {}, // Empty booksDb since it's not used in this test
+        bookService: {}, // not needed for this test
     };
 
-    // Initialise ApolloServer with the schema and resolvers
     const server = new ApolloServer({ typeDefs, resolvers });
 
-    // Start the server before executing operations
     await server.start();
 
-    // Execute a GraphQL query operation to fetch authors with only id and name
+    const query = `
+        query {
+            authors {
+                authorId
+                name
+            }
+        }
+    `;
+
     const res = await server.executeOperation(
         {
-            query: `query { authors { authorId name } }`,
+            query,
         },
         {
             // Provide the mocked data sources in the context for resolvers
-            contextValue: { dataSources: mockDataSources },
+            contextValue: { services: mockServices },
         }
     );
 
