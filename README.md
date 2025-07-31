@@ -23,7 +23,7 @@
   - One that triggers the N+1 problem
   - One that shows the optimised query using DataLoader
     *Branch: `docs/example-queries`*
-- [ ] **Add tests** to ensure correct behaviour and prevent regressions
+- [x] **Add tests** to ensure correct behaviour and prevent regressions
   *Branch: `test/add-coverage`*
 - [ ] **Run `npm audit` and address vulnerabilities** (if any)
   *Branch: `chore/npm-audit`*
