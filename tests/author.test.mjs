@@ -22,9 +22,18 @@ test("fetches all authors", async () => {
     const server = new ApolloServer({ typeDefs, resolvers });
     await server.start();
 
+    const query = `
+        query {
+            authors {
+                authorId
+                name
+            }
+        }
+    `;
+
     const res = await server.executeOperation(
         {
-            query: `query { authors { authorId name } }`,
+            query
         },
         {
             contextValue: { services: mockServices },
