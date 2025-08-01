@@ -23,7 +23,6 @@ const startServer = async () => {
     server = new ApolloServer({
         typeDefs,
         resolvers,
-        context: createContext,
     });
 
     const { url } = await startStandaloneServer(server, {
