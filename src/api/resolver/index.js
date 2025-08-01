@@ -62,8 +62,12 @@ const resolvers = {
          * @param {object} context.services - The services object.
          * @returns {Promise<Array<object>>} List of books by the specified author.
          */
+        // Original
         books: ({ authorId }, _, { services: { bookService } }) =>
             bookService.getBooksByAuthorId(authorId),
+        // Dataloader
+        booksDataloader: ({ authorId }, _, context) =>
+            context.loaders.booksByAuthorId.load(authorId),
     },
 
     Book: {
@@ -77,8 +81,12 @@ const resolvers = {
          * @param {object} context.services - The services object.
          * @returns {Promise<object|null>} The author of the specified book, or null.
          */
+        // Original
         author: ({ authorId }, _, { services: { authorService } }) =>
             authorService.getAuthorById(authorId),
+        // Dataloader
+        authorDataloader: ({ authorId }, _, context) =>
+            context.loaders.authorById.load(authorId),
     },
 };
 
