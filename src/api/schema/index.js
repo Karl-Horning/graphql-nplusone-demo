@@ -26,9 +26,14 @@ const typeDefs = `#graphql
         bio: String
 
         """
-        The books written by the author
+        The books written by the author (uses standard resolver, may cause N+1 queries)
         """
         books: [Book!]!
+
+        """
+        The books written by the author, fetched using a Dataloader to optimise performance
+        """
+        booksDataloader: [Book!]!
     }
 
     type Book {
@@ -53,9 +58,14 @@ const typeDefs = `#graphql
         year: Int!
 
         """
-        The profile of the author that wrote the book
+        The profile of the author that wrote the book (uses standard resolver, may cause N+1 queries)
         """
         author: Author!
+
+        """
+        The profile of the author that wrote the book, fetched using a Dataloader to reduce duplicate queries
+        """
+        authorDataloader: Author!
     }
 
     type Query {
