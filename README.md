@@ -14,10 +14,10 @@
   *Branch: `feat/use-sqlite`*
 - [x] **Add logging to demonstrate N+1 problem** before optimisation
   *Branch: `feat/nplusone-logging`*
-- [ ] **Implement DataLoader** to resolve the N+1 problem
+- [x] **Implement DataLoader** to resolve the N+1 problem
   *Branch: `feat/add-dataloader`*
-- [ ] **Add logging after optimisation** to show the improved query behaviour
-  *Branch: `feat/post-dataloader-logs`*
+- [x] **Add logging after optimisation** to show the improved query behaviour
+  *Branch: `feat/add-dataloader`*
 - [ ] **Provide example GraphQL queries**, including:
 
   - One that triggers the N+1 problem
