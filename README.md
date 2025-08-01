@@ -12,7 +12,7 @@
   *Branch: `refactor/extract-context`*
 - [x] **Move mock data to SQLite** to support more realistic querying
   *Branch: `feat/use-sqlite`*
-- [ ] **Add logging to demonstrate N+1 problem** before optimisation
+- [x] **Add logging to demonstrate N+1 problem** before optimisation
   *Branch: `feat/nplusone-logging`*
 - [ ] **Implement DataLoader** to resolve the N+1 problem
   *Branch: `feat/add-dataloader`*
