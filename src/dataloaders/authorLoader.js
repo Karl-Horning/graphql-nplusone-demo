@@ -10,7 +10,7 @@ import { Author } from "../db/index.js";
 export const createAuthorLoader = () =>
     new DataLoader(async (keys) => {
         // Log to demonstrate a single batched query
-        console.log(`📦 Batching author fetch for IDs: ${keys.join(", ")}`);
+        console.log(`Batching author fetch for IDs: ${keys.join(", ")}`);
 
         // Fetch all authors whose IDs are in the batch
         const authors = await Author.findAll({ where: { authorId: keys } });

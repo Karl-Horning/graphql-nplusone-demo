@@ -30,10 +30,10 @@ async function seed() {
         // Insert books
         await Book.bulkCreate(booksData);
 
-        console.log("✅ Database seeded successfully.");
+        console.log("Database seeded successfully.");
         await sequelize.close();
     } catch (err) {
-        console.error("❌ Error seeding database:", err);
+        console.error("Error seeding database:", err);
         process.exit(1);
     }
 }

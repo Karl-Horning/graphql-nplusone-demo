@@ -23,7 +23,7 @@ const getBookById = (bookId) => Book.findByPk(bookId);
  */
 const getBooksByAuthorId = (authorId) => {
     // Log to demonstrate number of times called during query resolution
-    console.log(`📚 Fetching books for author ID: ${authorId}`);
+    console.log(`Fetching books for author ID: ${authorId}`);
     return Book.findAll({ where: { authorId } });
 };
 

@@ -11,7 +11,7 @@ export const createBooksByAuthorLoader = () =>
     new DataLoader(async (keys) => {
         // Log to demonstrate a single batched query
         console.log(
-            `📦 Batching book fetch for author IDs: ${keys.join(", ")}`
+            `Batching book fetch for author IDs: ${keys.join(", ")}`
         );
 
         // Fetch all books whose authorId is in the batch

@@ -15,7 +15,7 @@ const getAllAuthors = () => Author.findAll();
  */
 const getAuthorById = (authorId) => {
     // Log to demonstrate number of times called during query resolution
-    console.log(`🔍 Fetching author with ID: ${authorId}`);
+    console.log(`Fetching author with ID: ${authorId}`);
     return Author.findByPk(authorId);
 };
 
