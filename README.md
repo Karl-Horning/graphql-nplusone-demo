@@ -1,32 +1,32 @@
-# 📈 GraphQL N+1 Demo
+# GraphQL N+1 Demo
 
 ---
 
-## 📖 Table of Contents
+## Table of Contents
 
-- [📈 GraphQL N+1 Demo](#-graphql-n1-demo)
-  - [📖 Table of Contents](#-table-of-contents)
-  - [🤓 Overview](#-overview)
-  - [🧠 Learning Goals](#-learning-goals)
-  - [🚀 Getting Started](#-getting-started)
+- [GraphQL N+1 Demo](#graphql-n1-demo)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Learning Goals](#learning-goals)
+  - [Getting Started](#getting-started)
     - [Prerequisites](#prerequisites)
     - [Install dependencies](#install-dependencies)
     - [Seed the database](#seed-the-database)
     - [Start the server](#start-the-server)
-  - [📁 Project Structure](#-project-structure)
-  - [⚙️ Context and Loaders](#️-context-and-loaders)
-  - [🪵 Example Queries and Logs](#-example-queries-and-logs)
-  - [📌 To Do](#-to-do)
-  - [📚 Further Reading](#-further-reading)
-    - [🔗 Library](#-library)
-    - [📘 Articles](#-articles)
-    - [🎥 Videos](#-videos)
-  - [📄 Licence](#-licence)
-  - [👤 Author](#-author)
+  - [Project Structure](#project-structure)
+  - [Context and Loaders](#context-and-loaders)
+  - [Example Queries and Logs](#example-queries-and-logs)
+  - [To Do](#to-do)
+  - [Further Reading](#further-reading)
+    - [Library](#library)
+    - [Articles](#articles)
+    - [Videos](#videos)
+  - [Licence](#licence)
+  - [Author](#author)
 
 ---
 
-## 🤓 Overview
+## Overview
 
 An example GraphQL project that demonstrates the **N+1 query problem** and shows how to solve it using **DataLoader** with **Apollo Server**, **Sequelize**, and **SQLite**.
 
@@ -38,7 +38,7 @@ This project is designed to help you understand:
 
 ---
 
-## 🧠 Learning Goals
+## Learning Goals
 
 This repo is for developers learning GraphQL, especially those who want to understand how resolvers work and why query optimisation matters. You'll learn:
 
@@ -50,7 +50,7 @@ This repo is for developers learning GraphQL, especially those who want to under
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -83,7 +83,7 @@ You can explore the API using Apollo Sandbox or any GraphQL client.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```bash
 scripts/
@@ -123,7 +123,7 @@ jest.config.js
 
 ---
 
-## ⚙️ Context and Loaders
+## Context and Loaders
 
 The GraphQL context is used to provide access to shared utilities like DataLoaders and service modules:
 
@@ -144,12 +144,12 @@ Each GraphQL request creates a fresh set of loaders. This ensures caching and ba
 
 ---
 
-## 🪵 Example Queries and Logs
+## Example Queries and Logs
 
 Below are sample GraphQL queries with the **before** and **after** logs so you can see the N+1 problem in action and how batching resolves it.
 
 <details>
-<summary><strong>🔁 N+1 Problem Example</strong></summary>
+<summary><strong>N+1 Problem Example</strong></summary>
 
 ```graphql
 query Authors {
@@ -166,16 +166,16 @@ query Authors {
 Logs:
 
 ```bash
-📚 Fetching books for author ID: 1
-📚 Fetching books for author ID: 2
+Fetching books for author ID: 1
+Fetching books for author ID: 2
 ...
-📚 Fetching books for author ID: 10
+Fetching books for author ID: 10
 ```
 
 </details>
 
 <details>
-<summary><strong>✅ Optimised with DataLoader</strong></summary>
+<summary><strong>Optimised with DataLoader</strong></summary>
 
 ```graphql
 query AuthorsDataloader {
@@ -192,13 +192,13 @@ query AuthorsDataloader {
 Logs:
 
 ```bash
-📦 Batching book fetch for author IDs: 1, 2, ..., 10
+Batching book fetch for author IDs: 1, 2, ..., 10
 ```
 
 </details>
 
 <details>
-<summary><strong>📚 Books triggering author N+1 problem</strong></summary>
+<summary><strong>Books triggering author N+1 problem</strong></summary>
 
 ```graphql
 query Books {
@@ -215,16 +215,16 @@ query Books {
 Logs:
 
 ```bash
-🔍 Fetching author with ID: 1
-🔍 Fetching author with ID: 1
+Fetching author with ID: 1
+Fetching author with ID: 1
 ...
-🔍 Fetching author with ID: 10
+Fetching author with ID: 10
 ```
 
 </details>
 
 <details>
-<summary><strong>✅ Books using batched author lookup</strong></summary>
+<summary><strong>Books using batched author lookup</strong></summary>
 
 ```graphql
 query BooksDataloader {
@@ -241,14 +241,14 @@ query BooksDataloader {
 Logs:
 
 ```bash
-📦 Batching author fetch for IDs: 1, 2, ..., 10
+Batching author fetch for IDs: 1, 2, ..., 10
 ```
 
 </details>
 
 ---
 
-## 📌 To Do
+## To Do
 
 - [x] **Restructure folder layout** to improve project hierarchy
   *Branch: `refactor/restructure-folders`*
@@ -278,15 +278,15 @@ Logs:
 
 ---
 
-## 📚 Further Reading
+## Further Reading
 
 The following resources helped shape this project and explain the N+1 problem well.
 
-### 🔗 Library
+### Library
 
 - [graphql/dataloader](https://github.com/graphql/dataloader)
 
-### 📘 Articles
+### Articles
 
 - [Handling the N+1 problem – Apollo](https://www.apollographql.com/docs/federation/entities-advanced/#handling-the-n1-problem)
 - [How to solve the GraphQL n+1 problem – Hygraph](https://hygraph.com/blog/graphql-n-1-problem)
@@ -295,19 +295,19 @@ The following resources helped shape this project and explain the N+1 problem we
 - [How to Avoid the N+1 Problem – freeCodeCamp](https://www.freecodecamp.org/news/n-plus-one-query-problem/)
 - [Federation and the N+1 Problem – Apollo](https://www.apollographql.com/docs/technotes/TN0019-federation-n-plus-1/)
 
-### 🎥 Videos
+### Videos
 
-- [📹 DataLoader and the Problem it Solves in GraphQL](https://youtu.be/ld2_AS4l19g)
-- [📹 Batching GraphQL Requests with DataLoader](https://youtu.be/-uSDpEp5uJc)
+- [DataLoader and the Problem it Solves in GraphQL](https://youtu.be/ld2_AS4l19g)
+- [Batching GraphQL Requests with DataLoader](https://youtu.be/-uSDpEp5uJc)
 
 ---
 
-## 📄 Licence
+## Licence
 
 MIT © 2025 Karl Horning
 
 ---
 
-## 👤 Author
+## Author
 
 Made with ❤️ by [Karl Horning](https://github.com/Karl-Horning)
