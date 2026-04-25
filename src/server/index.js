@@ -4,10 +4,6 @@ import { startStandaloneServer } from "@apollo/server/standalone";
 import typeDefs from "../api/schema/index.js";
 import resolvers from "../api/resolver/index.js";
 import { createContext } from "../api/context/index.js";
-import chalk from "chalk";
-
-const { bgBlack, yellow } = chalk;
-
 // Load environment variables from .env file
 config();
 
@@ -29,14 +25,14 @@ const startServer = async () => {
         context: createContext,
         listen: { port },
     });
-    console.log(bgBlack(`\n🚀 Server ready at ${url}\n`));
+    console.log(`\n🚀 Server ready at ${url}\n`);
 };
 
 /**
  * Shut down the server on receiving a shutdown signal.
  */
 const shutdownServer = () => {
-    console.log(yellow("\nReceived shutdown signal. Closing server..."));
+    console.log("\nReceived shutdown signal. Closing server...");
     if (server) {
         server.stop().then(() => {
             console.log("Server closed. Goodbye! 👋");
