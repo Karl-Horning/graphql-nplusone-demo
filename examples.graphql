@@ -1,0 +1,75 @@
+# N+1 Problem vs DataLoader — Example Queries
+#
+# Start the server with `npm run dev`, then open Apollo Sandbox at http://localhost:4000
+# and paste any query below. Watch the terminal logs to see the difference.
+
+# ─── Authors ─────────────────────────────────────────────────────────────────
+
+# Triggers the N+1 problem — one query per author to fetch their books
+query AuthorsN1 {
+    authors {
+        name
+        books {
+            title
+            year
+        }
+    }
+}
+
+# Resolved with DataLoader — all books fetched in a single batched query
+query AuthorsDataloader {
+    authors {
+        name
+        booksDataloader {
+            title
+            year
+        }
+    }
+}
+
+# ─── Books ───────────────────────────────────────────────────────────────────
+
+# Triggers the N+1 problem — one query per book to fetch its author
+query BooksN1 {
+    books {
+        title
+        year
+        author {
+            name
+        }
+    }
+}
+
+# Resolved with DataLoader — all authors fetched in a single batched query
+query BooksDataloader {
+    books {
+        title
+        year
+        authorDataloader {
+            name
+        }
+    }
+}
+
+# ─── Single lookups ───────────────────────────────────────────────────────────
+
+query AuthorById {
+    author(authorId: 1) {
+        authorId
+        name
+        birthDate
+        deathDate
+        bio
+    }
+}
+
+query BookById {
+    book(bookId: 1) {
+        bookId
+        title
+        year
+        authorDataloader {
+            name
+        }
+    }
+}
