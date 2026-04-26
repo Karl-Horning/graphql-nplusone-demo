@@ -14,7 +14,7 @@ const { createAuthorLoader, createBooksByAuthorLoader } = loaders;
  * - Prevent cache leaking between users.
  * - Ensure batching only occurs within a single request lifecycle.
  *
- * @returns {Promise<object>} The context object including services and DataLoaders.
+ * @return {Promise<object>} The context object including services and DataLoaders.
  */
 export const createContext = async () => {
     return {
