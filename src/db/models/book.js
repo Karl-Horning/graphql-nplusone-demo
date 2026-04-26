@@ -1,7 +1,10 @@
 import { DataTypes } from "sequelize";
 
 /**
- * @param {import('sequelize').Sequelize} sequelize
+ * Defines the Book model.
+ *
+ * @param {import('sequelize').Sequelize} sequelize - The Sequelize instance.
+ * @return {import('sequelize').ModelStatic} The Book model.
  */
 const BookModel = (sequelize) =>
     sequelize.define("Book", {

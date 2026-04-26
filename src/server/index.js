@@ -13,7 +13,7 @@ const port = parseInt(process.env.PORT, 10) || 4000;
 let server;
 
 /**
- * Start the server.
+ * Starts the Apollo server and begins listening for requests.
  */
 const startServer = async () => {
     server = new ApolloServer({
@@ -29,7 +29,7 @@ const startServer = async () => {
 };
 
 /**
- * Shut down the server on receiving a shutdown signal.
+ * Shuts down the Apollo server gracefully on receiving a shutdown signal.
  */
 const shutdownServer = () => {
     console.log("\nReceived shutdown signal. Closing server...");

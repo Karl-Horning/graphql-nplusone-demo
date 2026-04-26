@@ -7,7 +7,7 @@ const resolvers = {
          * @param {object} __ - Unused argument.
          * @param {object} context - Context object containing services.
          * @param {object} context.services - The services object.
-         * @returns {Promise<Array<object>>} List of authors.
+         * @return {Promise<Array<object>>} List of authors.
          */
         authors: (_, __, { services: { authorService } }) =>
             authorService.getAllAuthors(),
@@ -20,7 +20,7 @@ const resolvers = {
          * @param {number} args.authorId - The ID of the author.
          * @param {object} context - Context object containing services.
          * @param {object} context.services - The services object.
-         * @returns {Promise<object|null>} The author with the specified ID, or null.
+         * @return {Promise<object|null>} The author with the specified ID, or null.
          */
         author: (_, { authorId }, { services: { authorService } }) =>
             authorService.getAuthorById(authorId),
@@ -32,7 +32,7 @@ const resolvers = {
          * @param {object} __ - Unused argument.
          * @param {object} context - Context object containing services.
          * @param {object} context.services - The services object.
-         * @returns {Promise<Array<object>>} List of books.
+         * @return {Promise<Array<object>>} List of books.
          */
         books: (_, __, { services: { bookService } }) =>
             bookService.getAllBooks(),
@@ -45,7 +45,7 @@ const resolvers = {
          * @param {number} args.bookId - The ID of the book.
          * @param {object} context - Context object containing services.
          * @param {object} context.services - The services object.
-         * @returns {Promise<object|null>} The book with the specified ID, or null.
+         * @return {Promise<object|null>} The book with the specified ID, or null.
          */
         book: (_, { bookId }, { services: { bookService } }) =>
             bookService.getBookById(bookId),
@@ -60,12 +60,20 @@ const resolvers = {
          * @param {object} _ - Unused argument.
          * @param {object} context - Context object containing services.
          * @param {object} context.services - The services object.
-         * @returns {Promise<Array<object>>} List of books by the specified author.
+         * @return {Promise<Array<object>>} List of books by the specified author.
          */
-        // Original
         books: ({ authorId }, _, { services: { bookService } }) =>
             bookService.getBooksByAuthorId(authorId),
-        // Dataloader
+
+        /**
+         * Gets books for a specific author using DataLoader batching.
+         *
+         * @param {object} author - The author object.
+         * @param {number} author.authorId - The ID of the author.
+         * @param {object} _ - Unused argument.
+         * @param {object} context - Context object containing DataLoaders.
+         * @return {Promise<Array<object>>} List of books by the specified author.
+         */
         booksDataloader: ({ authorId }, _, context) =>
             context.loaders.booksByAuthorId.load(authorId),
     },
@@ -79,12 +87,20 @@ const resolvers = {
          * @param {object} _ - Unused argument.
          * @param {object} context - Context object containing services.
          * @param {object} context.services - The services object.
-         * @returns {Promise<object|null>} The author of the specified book, or null.
+         * @return {Promise<object|null>} The author of the specified book, or null.
          */
-        // Original
         author: ({ authorId }, _, { services: { authorService } }) =>
             authorService.getAuthorById(authorId),
-        // Dataloader
+
+        /**
+         * Gets the author of a specific book using DataLoader batching.
+         *
+         * @param {object} book - The book object.
+         * @param {number} book.authorId - The ID of the author.
+         * @param {object} _ - Unused argument.
+         * @param {object} context - Context object containing DataLoaders.
+         * @return {Promise<object|null>} The author of the specified book, or null.
+         */
         authorDataloader: ({ authorId }, _, context) =>
             context.loaders.authorById.load(authorId),
     },
