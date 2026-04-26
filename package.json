@@ -2,7 +2,7 @@
   "name": "graphql-n-plus-one-problem-example",
   "version": "1.0.0",
   "description": "A minimal example showing the N+1 problem in GraphQL and how to solve it using DataLoader with Apollo Server and Sequelize.",
-  "main": "./index.js",
+  "main": "./src/index.js",
   "type": "module",
   "scripts": {
     "start": "node ./src/index",
@@ -21,9 +21,7 @@
     "backend",
     "query optimisation",
     "resolvers",
-    "example project",
-    "tutorial",
-    "Node.js"
+"Node.js"
   ],
   "author": "Karl Horning",
   "license": "MIT",

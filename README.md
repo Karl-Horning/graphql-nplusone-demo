@@ -1,5 +1,7 @@
 # graphql-nplusone-demo
 
+[![CI](https://github.com/Karl-Horning/graphql-nplusone-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Karl-Horning/graphql-nplusone-demo/actions/workflows/ci.yml)
+
 A GraphQL API demonstrating the N+1 query problem and its resolution using DataLoader — with side-by-side resolver comparisons and per-request batching.
 
 ## The problem vs the fix
