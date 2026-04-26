@@ -2,6 +2,26 @@
 
 A GraphQL API demonstrating the N+1 query problem and its resolution using DataLoader — with side-by-side resolver comparisons and per-request batching.
 
+## The problem vs the fix
+
+Fetching 10 authors and their books **without** DataLoader fires one query per author:
+
+```text
+Fetching books for author ID: 1
+Fetching books for author ID: 2
+Fetching books for author ID: 3
+...
+Fetching books for author ID: 10
+→ 10 queries
+```
+
+The same query **with** DataLoader batches them into one:
+
+```text
+Batching book fetch for author IDs: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+→ 1 query
+```
+
 ## Stack
 
 - **Apollo Server v5**
@@ -57,93 +77,7 @@ Server runs on `http://localhost:4000`. Open Apollo Sandbox to explore the API.
 
 ## Example queries
 
-The schema exposes parallel fields on each type so you can observe the difference between an unoptimised resolver and a DataLoader-backed one directly in the logs.
-
-### N+1 problem — authors fetching books
-
-```graphql
-query Authors {
-  authors {
-    name
-    books {
-      title
-      year
-    }
-  }
-}
-```
-
-Logs:
-
-```text
-Fetching books for author ID: 1
-Fetching books for author ID: 2
-...
-Fetching books for author ID: 10
-```
-
-### Resolved with DataLoader — batched book fetch
-
-```graphql
-query AuthorsDataloader {
-  authors {
-    name
-    booksDataloader {
-      title
-      year
-    }
-  }
-}
-```
-
-Logs:
-
-```text
-Batching book fetch for author IDs: 1, 2, ..., 10
-```
-
-### N+1 problem — books fetching authors
-
-```graphql
-query Books {
-  books {
-    title
-    year
-    author {
-      name
-    }
-  }
-}
-```
-
-Logs:
-
-```text
-Fetching author with ID: 1
-Fetching author with ID: 1
-...
-Fetching author with ID: 10
-```
-
-### Resolved with DataLoader — batched author fetch
-
-```graphql
-query BooksDataloader {
-  books {
-    title
-    year
-    authorDataloader {
-      name
-    }
-  }
-}
-```
-
-Logs:
-
-```text
-Batching author fetch for IDs: 1, 2, ..., 10
-```
+Ready-to-run queries for Apollo Sandbox are available in [`examples.graphql`](./examples.graphql).
 
 ## Further reading
 
