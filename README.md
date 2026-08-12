@@ -4,6 +4,10 @@
 
 A GraphQL API demonstrating the N+1 query problem and its resolution using DataLoader — with side-by-side resolver comparisons and per-request batching.
 
+## Background
+
+This demo recreates an N+1 problem I found on the [Learnlight Platform](https://www.karlhorning.dev/projects/learnlight-platform), a live production GraphQL API. Building it helped me understand DataLoader and ship the fix to production.
+
 ## The problem vs the fix
 
 Fetching 10 authors and their books **without** DataLoader fires one query per author:
